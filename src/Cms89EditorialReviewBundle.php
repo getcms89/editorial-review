@@ -19,8 +19,8 @@ final class Cms89EditorialReviewBundle extends AbstractBundle implements PluginB
     public function prependExtension(ContainerConfigurator $configurator, ContainerBuilder $container): void
     {
         $container->prependExtensionConfig('doctrine', ['orm' => ['mappings' => ['Cms89EditorialReview' => [
-            'type' => 'attribute', 'is_bundle' => false,
-            'dir' => $this->getPath().'/src/Domain', 'prefix' => 'Cms89\\EditorialReview\\Domain',
+            'type' => 'xml', 'is_bundle' => false,
+            'dir' => $this->getPath().'/config/doctrine', 'prefix' => 'Cms89\\EditorialReview\\Domain',
         ]]]]);
         $container->prependExtensionConfig('doctrine_migrations', ['migrations_paths' => [
             'Cms89\\EditorialReview\\Migrations' => $this->getPath().'/migrations',
