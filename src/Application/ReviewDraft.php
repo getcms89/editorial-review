@@ -12,10 +12,9 @@ use App\Publishing\Contracts\ReviewDrafts;
 use App\Shared\Error\UserFacingError;
 use Cms89\EditorialReview\Domain\DraftChanged;
 use Cms89\EditorialReview\Domain\DraftReview;
+use Cms89\EditorialReview\Domain\DraftReviews;
 use Cms89\EditorialReview\Domain\ReviewUnavailable;
 use Cms89\EditorialReview\EditorialReviewPlugin;
-use Cms89\EditorialReview\Infrastructure\Ai\DraftReviewer;
-use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Lock\LockFactory;
 
 final readonly class ReviewDraft
@@ -23,8 +22,8 @@ final readonly class ReviewDraft
     public function __construct(
         private PluginManager $plugins,
         private ReviewDrafts $drafts,
-        private DraftReviewer $reviewer,
-        private EntityManagerInterface $em,
+        private AiReviewer $reviewer,
+        private DraftReviews $reviews,
         private LockFactory $locks,
         private ?SharedAiSettings $ai = null,
     ) {
@@ -99,7 +98,7 @@ final readonly class ReviewDraft
         $lock = $this->locks->createLock(PluginManager::CHANGE_LOCK);
         $lock->acquire(true);
         try {
-            return $this->em->getConnection()->transactional(function () use ($type, $id, $draft, $hash, $usageVersion, $configuration, $findings): array {
+            return $this->reviews->transactional(function () use ($type, $id, $draft, $hash, $usageVersion, $configuration, $findings): array {
                 $current = $this->plugins->get(EditorialReviewPlugin::ID);
                 if (!$current->enabled) {
                     throw new \OutOfBoundsException('Editorial review was turned off.');
@@ -119,11 +118,10 @@ final readonly class ReviewDraft
                 $report = ['configuration' => $revision, 'items' => $findings];
                 if (null === $record) {
                     $record = new DraftReview($type, $id, $draft->version, $usageVersion, $hash, $report);
-                    $this->em->persist($record);
                 } else {
                     $record->replace($draft->version, $usageVersion, $hash, $report);
                 }
-                $this->em->flush();
+                $this->reviews->save($record);
 
                 return $record->report();
             });
@@ -134,6 +132,6 @@ final readonly class ReviewDraft
 
     private function record(string $type, string $id): ?DraftReview
     {
-        return $this->em->find(DraftReview::class, ['contentType' => $type, 'contentId' => $id]);
+        return $this->reviews->find($type, $id);
     }
 }

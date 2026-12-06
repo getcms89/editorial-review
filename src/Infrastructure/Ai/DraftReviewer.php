@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Cms89\EditorialReview\Infrastructure\Ai;
 
+use Cms89\EditorialReview\Application\AiReviewer;
 use Cms89\EditorialReview\Application\ReviewResult;
 use Cms89\EditorialReview\Domain\ReviewUnavailable;
 use Symfony\AI\Platform\Bridge\Anthropic\Factory as Anthropic;
@@ -15,11 +16,13 @@ use Symfony\AI\Platform\Message\Message;
 use Symfony\AI\Platform\Message\MessageBag;
 use Symfony\AI\Platform\PlatformOptions;
 use Symfony\AI\Platform\StructuredOutput\PlatformSubscriber;
+use Symfony\Component\DependencyInjection\Attribute\AsAlias;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\EventDispatcher\EventDispatcher;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
-final readonly class DraftReviewer
+#[AsAlias(AiReviewer::class)]
+final readonly class DraftReviewer implements AiReviewer
 {
     public function __construct(
         #[Autowire(service: 'cms89.editorial_review.http_client')] private HttpClientInterface $httpClient,
