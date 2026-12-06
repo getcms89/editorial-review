@@ -27,8 +27,12 @@ final readonly class DraftReviewer
     }
 
     /** @return list<array{quote: string, reason: string, suggestion: string}> */
-    public function review(string $provider, string $model, #[\SensitiveParameter] string $key, #[\SensitiveParameter] string $text): array
-    {
+    public function review(
+        string $provider,
+        string $model,
+        #[\SensitiveParameter] string $key,
+        #[\SensitiveParameter] string $text,
+    ): array {
         try {
             $httpClient = $this->httpClient;
             $options = ['response_format' => ReviewResult::class, PlatformOptions::MAX_OUTPUT_TOKENS => 2048];

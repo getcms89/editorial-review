@@ -87,8 +87,15 @@ final readonly class ReviewDraft
         }
     }
 
-    private function store(string $type, string $id, SavedDraft $draft, string $hash, int $usageVersion, SharedAiConfiguration $configuration, array $findings): array
-    {
+    private function store(
+        string $type,
+        string $id,
+        SavedDraft $draft,
+        string $hash,
+        int $usageVersion,
+        SharedAiConfiguration $configuration,
+        array $findings,
+    ): array {
         $lock = $this->locks->createLock(PluginManager::CHANGE_LOCK);
         $lock->acquire(true);
         try {

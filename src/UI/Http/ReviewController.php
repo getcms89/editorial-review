@@ -20,8 +20,13 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 final class ReviewController extends AbstractController
 {
     #[Route('/admin/editorial-review/{type}/{id}', name: 'admin_editorial_review', methods: ['GET', 'POST'], requirements: ['type' => 'page|post', 'id' => '[a-f0-9]{32}'], format: 'json')]
-    public function review(string $type, string $id, Request $request, ReviewDraft $reviews, #[MapRequestPayload] ?ReviewPayload $payload = null): JsonResponse
-    {
+    public function review(
+        string $type,
+        string $id,
+        Request $request,
+        ReviewDraft $reviews,
+        #[MapRequestPayload] ?ReviewPayload $payload = null,
+    ): JsonResponse {
         $headers = ['Cache-Control' => 'private, no-store'];
         try {
             if ($request->isMethod('GET')) {
