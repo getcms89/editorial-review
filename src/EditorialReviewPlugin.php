@@ -22,7 +22,7 @@ final class EditorialReviewPlugin implements PluginProvider, AiUsageProvider
     public function definition(): PluginDefinition
     {
         return new PluginDefinition(
-            id: self::ID, name: 'Editorial review', version: '1.1.0',
+            id: self::ID, name: 'Editorial review', version: '2.0.0', apiVersion: 2,
             description: 'Let editors request feedback on a saved page or blog post before publishing.',
             settingsRoute: 'admin_editorial_review_settings',
         );
