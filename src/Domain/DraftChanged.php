@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Cms89\EditorialReview\Domain;
 
-final class DraftChanged extends \DomainException
+use App\Shared\Error\UserFacingError;
+
+final class DraftChanged extends UserFacingError
 {
     public function __construct()
     {

@@ -8,6 +8,7 @@ use App\Plugins\Contracts\AiUsageDefinition;
 use App\Plugins\Contracts\AiUsageProvider;
 use App\Plugins\Contracts\PluginDefinition;
 use App\Plugins\Contracts\PluginProvider;
+use App\Shared\Error\UserFacingError;
 use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
 
 #[AutoconfigureTag('cms89.plugin')]
@@ -21,7 +22,7 @@ final class EditorialReviewPlugin implements PluginProvider, AiUsageProvider
     public function definition(): PluginDefinition
     {
         return new PluginDefinition(
-            id: self::ID, name: 'Editorial review', version: '1.0.0',
+            id: self::ID, name: 'Editorial review', version: '1.1.0',
             description: 'Let editors request feedback on a saved page or blog post before publishing.',
             settingsRoute: 'admin_editorial_review_settings',
         );
@@ -38,7 +39,7 @@ final class EditorialReviewPlugin implements PluginProvider, AiUsageProvider
         if (3 !== count($settings) || !is_string($settings['provider']) || !isset(self::MODELS[$settings['provider']])
             || !is_string($settings['model']) || !preg_match(self::MODEL_PATTERN, $settings['model'])
             || !is_int($settings['keyRevision']) || $settings['keyRevision'] < 0) {
-            throw new \DomainException('Choose a supported provider and model.');
+            throw new UserFacingError('Choose a supported provider and model.');
         }
 
         return $settings;

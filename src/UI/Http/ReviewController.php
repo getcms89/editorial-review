@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Cms89\EditorialReview\UI\Http;
 
+use App\Shared\Error\UserFacingError;
 use Cms89\EditorialReview\Application\ReviewDraft;
 use Cms89\EditorialReview\Domain\DraftChanged;
 use Cms89\EditorialReview\Domain\ReviewUnavailable;
@@ -40,7 +41,7 @@ final class ReviewController extends AbstractController
             return $this->json(['message' => $error->getMessage()], Response::HTTP_NOT_FOUND, $headers);
         } catch (DraftChanged $error) {
             return $this->json(['message' => $error->getMessage(), 'draftChanged' => true], Response::HTTP_CONFLICT, $headers);
-        } catch (\DomainException $error) {
+        } catch (UserFacingError $error) {
             return $this->json(['message' => $error->getMessage()], Response::HTTP_CONFLICT, $headers);
         } catch (ReviewUnavailable $error) {
             return $this->json(['message' => $error->getMessage()], Response::HTTP_SERVICE_UNAVAILABLE, $headers);

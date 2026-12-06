@@ -9,6 +9,7 @@ use App\Plugins\Contracts\SharedAiConfiguration;
 use App\Plugins\Contracts\SharedAiSettings;
 use App\Publishing\Contracts\ReviewDraft as SavedDraft;
 use App\Publishing\Contracts\ReviewDrafts;
+use App\Shared\Error\UserFacingError;
 use Cms89\EditorialReview\Domain\DraftChanged;
 use Cms89\EditorialReview\Domain\DraftReview;
 use Cms89\EditorialReview\Domain\ReviewUnavailable;
@@ -48,7 +49,7 @@ final readonly class ReviewDraft
     {
         $lock = $this->locks->createLock('editorial-review.'.$type.'.'.$id, 90);
         if (!$lock->acquire()) {
-            throw new \DomainException('A review of this draft is already running. Try again shortly.');
+            throw new UserFacingError('A review of this draft is already running. Try again shortly.');
         }
         try {
             $plugin = $this->plugins->get(EditorialReviewPlugin::ID);
@@ -98,7 +99,7 @@ final readonly class ReviewDraft
                 }
                 $revision = $configuration->revision();
                 if ($current->version !== $usageVersion || $this->ai?->configuration()->revision() !== $revision) {
-                    throw new \DomainException('Shared AI settings changed. Request the review again.');
+                    throw new UserFacingError('Shared AI settings changed. Request the review again.');
                 }
                 $latest = $this->drafts->find($type, $id);
                 if (null === $latest) {
