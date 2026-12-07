@@ -10,3 +10,7 @@ In the page or blog post editor, choose **Review draft**. CMS89 saves pending ed
 The latest successful review is stored with the saved version. Requesting the same review again reuses it when the text and provider settings still match. Editing the draft makes earlier feedback out of date. Failed or incomplete checks can be retried. Saving, publishing and scheduling work independently of review and provider availability.
 
 Disabling the plugin hides the editor action and stops new reviews. It preserves settings, credentials and saved feedback. Deleting a page or post removes its feedback. Apply the Doctrine migration when deploying the package.
+
+## About this repository
+
+This plugin is part of [CMS89](https://github.com/Arvi89/cms89), free software under the GNU General Public License v3.0 or later. It is developed in the CMS89 monorepo, in `packages/editorial-review`; this repository is a read-only copy for Composer, so send issues and pull requests to the monorepo.
