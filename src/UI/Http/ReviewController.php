@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Cms89\EditorialReview\UI\Http;
 
-use App\Shared\Error\UserFacingError;
+use Cms89\Cms\Shared\Error\UserFacingError;
 use Cms89\EditorialReview\Application\ReviewDraft;
 use Cms89\EditorialReview\Domain\DraftChanged;
 use Cms89\EditorialReview\Domain\ReviewUnavailable;

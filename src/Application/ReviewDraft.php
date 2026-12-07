@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace Cms89\EditorialReview\Application;
 
-use App\Plugins\Contracts\PluginManager;
-use App\Plugins\Contracts\SharedAiConfiguration;
-use App\Plugins\Contracts\SharedAiSettings;
-use App\Publishing\Contracts\ReviewDraft as SavedDraft;
-use App\Publishing\Contracts\ReviewDrafts;
-use App\Shared\Error\UserFacingError;
+use Cms89\Cms\Plugins\Contracts\PluginManager;
+use Cms89\Cms\Plugins\Contracts\SharedAiConfiguration;
+use Cms89\Cms\Plugins\Contracts\SharedAiSettings;
+use Cms89\Cms\Publishing\Contracts\ReviewDraft as SavedDraft;
+use Cms89\Cms\Publishing\Contracts\ReviewDrafts;
+use Cms89\Cms\Shared\Error\UserFacingError;
 use Cms89\EditorialReview\Domain\DraftChanged;
 use Cms89\EditorialReview\Domain\DraftReview;
 use Cms89\EditorialReview\Domain\DraftReviews;

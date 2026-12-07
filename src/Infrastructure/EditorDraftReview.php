@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Cms89\EditorialReview\Infrastructure;
 
-use App\Editor\Contracts\DraftReviewProvider;
-use App\Plugins\Contracts\PluginManager;
+use Cms89\Cms\Editor\Contracts\DraftReviewProvider;
+use Cms89\Cms\Plugins\Contracts\PluginManager;
 use Cms89\EditorialReview\EditorialReviewPlugin;
 use Symfony\Component\DependencyInjection\Attribute\AsAlias;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;

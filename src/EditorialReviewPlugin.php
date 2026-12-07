@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace Cms89\EditorialReview;
 
-use App\Plugins\Contracts\AiUsageDefinition;
-use App\Plugins\Contracts\AiUsageProvider;
-use App\Plugins\Contracts\PluginDefinition;
-use App\Plugins\Contracts\PluginProvider;
-use App\Shared\Error\UserFacingError;
+use Cms89\Cms\Plugins\Contracts\AiUsageDefinition;
+use Cms89\Cms\Plugins\Contracts\AiUsageProvider;
+use Cms89\Cms\Plugins\Contracts\PluginDefinition;
+use Cms89\Cms\Plugins\Contracts\PluginProvider;
+use Cms89\Cms\Shared\Error\UserFacingError;
 use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
 
 #[AutoconfigureTag('cms89.plugin')]
@@ -22,7 +22,7 @@ final class EditorialReviewPlugin implements PluginProvider, AiUsageProvider
     public function definition(): PluginDefinition
     {
         return new PluginDefinition(
-            id: self::ID, name: 'Editorial review', version: '2.0.0', apiVersion: 2,
+            id: self::ID, name: 'Editorial review', version: '2.0.0', apiVersion: 3,
             description: 'Let editors request feedback on a saved page or blog post before publishing.',
             settingsRoute: 'admin_editorial_review_settings',
         );

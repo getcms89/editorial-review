@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Cms89\EditorialReview\Infrastructure;
 
-use App\Blog\Contracts\Event\PostDeleted;
-use App\Content\Contracts\Event\PageDeleted;
+use Cms89\Cms\Blog\Contracts\Event\PostDeleted;
+use Cms89\Cms\Content\Contracts\Event\PageDeleted;
 use Cms89\EditorialReview\Domain\DraftReview;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
