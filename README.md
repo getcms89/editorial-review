@@ -1,7 +1,7 @@
 # Editorial review
 
 Enable **Editorial review** under **Extensions → Plugins**. Choose the provider,
-model and API key in **Extensions → AI settings → Configure shared AI**. The plugin
+model and API key in **Extensions → AI settings → Change provider and keys**. The plugin
 starts disabled. Upgraded installations can reuse an existing encrypted editorial
 key until an administrator replaces or removes it in the shared settings.
 

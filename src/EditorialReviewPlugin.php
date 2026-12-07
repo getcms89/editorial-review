@@ -24,13 +24,12 @@ final class EditorialReviewPlugin implements PluginProvider, AiUsageProvider
         return new PluginDefinition(
             id: self::ID, name: 'Editorial review', package: 'cms89/editorial-review', apiVersion: 3,
             description: 'Let editors request feedback on a saved page or blog post before publishing.',
-            settingsRoute: 'admin_editorial_review_settings',
         );
     }
 
     public function aiUsage(): AiUsageDefinition
     {
-        return new AiUsageDefinition(self::ID, 'Advice on saved pages and posts', 'admin_plugins', ['_fragment' => 'plugin-editorial-review']);
+        return new AiUsageDefinition(self::ID, 'Advice on saved pages and posts');
     }
 
     public function normalizeSettings(array $settings): array
