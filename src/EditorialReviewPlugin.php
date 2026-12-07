@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Cms89\EditorialReview;
 
-use Cms89\Cms\Plugins\Contracts\AiUsageDefinition;
-use Cms89\Cms\Plugins\Contracts\AiUsageProvider;
+use Cms89\Cms\Ai\Contracts\AiUsageDefinition;
+use Cms89\Cms\Ai\Contracts\AiUsageProvider;
 use Cms89\Cms\Plugins\Contracts\PluginDefinition;
 use Cms89\Cms\Plugins\Contracts\PluginProvider;
 use Cms89\Cms\Shared\Error\UserFacingError;
@@ -16,8 +16,6 @@ use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
 final class EditorialReviewPlugin implements PluginProvider, AiUsageProvider
 {
     public const ID = 'editorial-review';
-    public const MODELS = ['openai' => 'gpt-4o-mini', 'anthropic' => 'claude-haiku-4-5', 'mistral' => 'mistral-small-latest'];
-    public const MODEL_PATTERN = '/^[a-zA-Z0-9][a-zA-Z0-9._:\/-]{0,119}$/D';
 
     public function definition(): PluginDefinition
     {
@@ -32,15 +30,13 @@ final class EditorialReviewPlugin implements PluginProvider, AiUsageProvider
         return new AiUsageDefinition(self::ID, 'Advice on saved pages and posts');
     }
 
+    /** Editorial review has no settings: it uses the provider and model chosen in AI settings. */
     public function normalizeSettings(array $settings): array
     {
-        $settings += ['provider' => 'openai', 'model' => self::MODELS['openai'], 'keyRevision' => 0];
-        if (3 !== count($settings) || !is_string($settings['provider']) || !isset(self::MODELS[$settings['provider']])
-            || !is_string($settings['model']) || !preg_match(self::MODEL_PATTERN, $settings['model'])
-            || !is_int($settings['keyRevision']) || $settings['keyRevision'] < 0) {
-            throw new UserFacingError('Choose a supported provider and model.');
+        if ([] !== $settings) {
+            throw new UserFacingError('Editorial review has no settings of its own. Choose the provider and model in AI settings.');
         }
 
-        return $settings;
+        return [];
     }
 }

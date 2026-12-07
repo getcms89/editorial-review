@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Cms89\EditorialReview\Application;
 
+use Cms89\Cms\Ai\Contracts\AiConfiguration;
+use Cms89\Cms\Ai\Contracts\AiSettings;
 use Cms89\Cms\Plugins\Contracts\PluginManager;
-use Cms89\Cms\Plugins\Contracts\SharedAiConfiguration;
-use Cms89\Cms\Plugins\Contracts\SharedAiSettings;
 use Cms89\Cms\Publishing\Contracts\ReviewDraft as SavedDraft;
 use Cms89\Cms\Publishing\Contracts\ReviewDrafts;
 use Cms89\Cms\Shared\Error\UserFacingError;
@@ -25,7 +25,7 @@ final readonly class ReviewDraft
         private AiReviewer $reviewer,
         private DraftReviews $reviews,
         private LockFactory $locks,
-        private ?SharedAiSettings $ai = null,
+        private AiSettings $ai,
     ) {
     }
 
@@ -58,24 +58,25 @@ final readonly class ReviewDraft
             if ($draft->version !== $version) {
                 throw new DraftChanged();
             }
-            if (null === $this->ai || !($configuration = $this->ai->configuration())->enabled) {
-                throw new ReviewUnavailable('Ask an administrator to enable shared AI in AI settings.');
+            $configuration = $this->ai->configuration();
+            if (!$configuration->enabled || '' === $configuration->model) {
+                throw new ReviewUnavailable('Ask an administrator to turn on AI in AI settings.');
             }
             $hash = hash('sha256', $draft->text);
             $record = $this->record($type, $id);
             if ($record?->version === $version && $record->contentHash === $hash && $record->settingsVersion === $plugin->version
                 && $record->reviewConfiguration() === $configuration->revision()
-                && $this->ai->hasKey($configuration->provider, $configuration)) {
+                && $configuration->keySaved) {
                 return $record->report();
             }
 
             try {
-                $key = $this->ai->key($configuration->provider, $configuration);
+                $key = $this->ai->key($configuration);
             } catch (\Throwable) {
-                throw new ReviewUnavailable('The provider key is unavailable. Ask an administrator to check the shared AI settings.');
+                throw new ReviewUnavailable('The provider key is unavailable. Ask an administrator to check AI settings.');
             }
             if (null === $key) {
-                throw new ReviewUnavailable('Ask an administrator to save an API key in the shared AI settings.');
+                throw new ReviewUnavailable('Ask an administrator to save an API key in AI settings.');
             }
             // No publication lock or database transaction is held while the provider is working.
             $findings = $this->reviewer->review($configuration->provider, $configuration->model, $key, $draft->text);
@@ -92,7 +93,7 @@ final readonly class ReviewDraft
         SavedDraft $draft,
         string $hash,
         int $usageVersion,
-        SharedAiConfiguration $configuration,
+        AiConfiguration $configuration,
         array $findings,
     ): array {
         $lock = $this->locks->createLock(PluginManager::CHANGE_LOCK);
@@ -104,8 +105,8 @@ final readonly class ReviewDraft
                     throw new \OutOfBoundsException('Editorial review was turned off.');
                 }
                 $revision = $configuration->revision();
-                if ($current->version !== $usageVersion || $this->ai?->configuration()->revision() !== $revision) {
-                    throw new UserFacingError('Shared AI settings changed. Request the review again.');
+                if ($current->version !== $usageVersion || $this->ai->configuration()->revision() !== $revision) {
+                    throw new UserFacingError('AI settings changed. Request the review again.');
                 }
                 $latest = $this->drafts->find($type, $id);
                 if (null === $latest) {
